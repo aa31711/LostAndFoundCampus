@@ -12,10 +12,26 @@ function Navbar() {
 
   const navigate = useNavigate();
 
-  const user =
-    JSON.parse(
+ const token =
+  localStorage.getItem("token");
+
+let user = null;
+
+try {
+
+  if (token) {
+
+    user = JSON.parse(
       localStorage.getItem("user")
     );
+
+  }
+
+} catch {
+
+  user = null;
+
+}
 
   const handleLogout = () => {
 

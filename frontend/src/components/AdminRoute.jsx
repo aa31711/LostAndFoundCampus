@@ -2,20 +2,31 @@ import { Navigate } from "react-router-dom";
 
 function AdminRoute({ children }) {
 
-  const user =
-    JSON.parse(
-      localStorage.getItem("user")
-    );
+  const token =
+  localStorage.getItem("token");
 
-  if (!user) {
-    return <Navigate to="/login" />;
-  }
+let user;
 
-  if (user.role !== "admin") {
-    return <Navigate to="/" />;
-  }
+try{
 
-  return children;
+  user = JSON.parse(
+    localStorage.getItem("user")
+  );
+
+} catch {
+  return <Navigate to="/login" replace />;
+}
+
+if (!token || !user) {
+  return <Navigate to="/login" replace />;
+}
+
+if (user.role !== "admin") {
+
+  return <Navigate to="/" replace />;
+}
+
+return children;
 }
 
 export default AdminRoute;
