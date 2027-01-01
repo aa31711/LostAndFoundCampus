@@ -1,4 +1,5 @@
 const mysql = require("mysql2");
+const fs = require("node:fs");
 
 const pool = mysql.createPool({
 
@@ -11,6 +12,14 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
 
   database: process.env.DB_NAME,
+
+  ...(process.env.DB_SERVER_PUBLIC_KEY_PATH
+    ? {
+        serverPublicKey: fs.readFileSync(
+          process.env.DB_SERVER_PUBLIC_KEY_PATH
+        )
+      }
+    : {}),
 
   waitForConnections: true,
 
